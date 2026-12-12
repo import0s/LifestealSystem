@@ -1,0 +1,16 @@
+name: LifestealSystem
+version: '1.0'
+main: org.import_os.lifestealSystem.LifestealSystem
+api-version: '1.21'
+authors: [ import_os ]
+description: Add the core functions for a Lifesteal Server
+
+
+commands:
+  lifesteal:
+    description: Manages the Lifesteal functions
+    usage: /lifesteal <set|add|remove|show|help|reload>
+
+permissions:
+  LifestealSystem.admin:
+    default: op

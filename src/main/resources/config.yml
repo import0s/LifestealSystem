@@ -1,0 +1,16 @@
+Prefix: "&4[Lifesteal]"
+
+# Max hearts that a player can have
+HeartsLimit: 30
+
+# The duration in hours of the ban when a player runs out of hearts. Type "Forever" to make the ban permanent
+BanDuration: 2
+
+BanMessage: "You have been banned from the Lifesteal for running out of hearts"
+
+# These messages appear when you die normally, when you die by a player and when you get a kill, respectively
+DeathMessage: "You died and you lost a heart"
+DeathByPlayerMessage: "You have been killed by %player% and you lost a heart"
+KillMessage: "You killed %player% and you gained a heart!"
+
+# NOTE: If you leave the fields blank or put an invalid value the plugin will not work. Don't blame the plugin if this happens
