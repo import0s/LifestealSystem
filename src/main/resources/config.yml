@@ -1,4 +1,4 @@
-Prefix: "&4[Lifesteal]"
+Prefix: "&c&l[Lifesteal]"
 
 # Max hearts that a player can have
 HeartsLimit: 30
@@ -9,8 +9,8 @@ BanDuration: 2
 BanMessage: "You have been banned from the Lifesteal for running out of hearts"
 
 # These messages appear when you die normally, when you die by a player and when you get a kill, respectively
-DeathMessage: "You died and you lost a heart"
-DeathByPlayerMessage: "You have been killed by %player% and you lost a heart"
-KillMessage: "You killed %player% and you gained a heart!"
+DeathMessage: "&cYou died and you lost a heart"
+DeathByPlayerMessage: "&cYou have been killed by &b%player% &cand you lost a heart"
+KillMessage: "&aYou killed &b%player% &aand you gained a heart!"
 
 # NOTE: If you leave the fields blank or put an invalid value the plugin will not work. Don't blame the plugin if this happens

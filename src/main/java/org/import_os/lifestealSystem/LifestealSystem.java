@@ -13,7 +13,8 @@ public final class LifestealSystem extends JavaPlugin {
         saveDefaultConfig();
 
         Objects.requireNonNull(getCommand("lifesteal")).setExecutor(new HeartsCommand());
-        getServer().getPluginManager().registerEvents(new   DeathsHandler(), this);
+        Objects.requireNonNull(getCommand("lifesteal")).setTabCompleter(new CommandTab());
+        getServer().getPluginManager().registerEvents(new  DeathsHandler(), this);
 
     }
 

@@ -92,8 +92,8 @@ public class DeathsHandler implements Listener {
             String killermsg = plugin.getConfig().getString("KillerMessage", "");
             String victimmsg = plugin.getConfig().getString("DeathByPlayerMessage", "");
 
-            killer.sendMessage(PREFIX + ChatColor.translateAlternateColorCodes('&', killermsg));
-            victim.sendMessage(PREFIX + ChatColor.translateAlternateColorCodes('&', victimmsg));
+            killer.sendMessage(PREFIX + ChatColor.translateAlternateColorCodes('&', killermsg.replace("%player%", victim.getName())));
+            victim.sendMessage(PREFIX + ChatColor.translateAlternateColorCodes('&', victimmsg.replace("%player%", killer.getName())));
 
         } else {
             removeHearts(victim, 1);

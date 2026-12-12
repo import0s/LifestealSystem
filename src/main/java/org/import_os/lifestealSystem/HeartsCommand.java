@@ -13,39 +13,40 @@ import org.bukkit.plugin.Plugin;
 
 public class HeartsCommand implements CommandExecutor {
     private final Plugin plugin = LifestealSystem.getPlugin(LifestealSystem.class);
+    private final String PREFIX = org.bukkit.ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("Prefix", ""));
 
     DeathsHandler deathsHandler = new DeathsHandler();
 
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         int heartsLimit = plugin.getConfig().getInt("HeartsLimit");
         if (!sender.hasPermission("LifestealSystem.admin")) {
-            sender.sendMessage("You don't have permissions");
+            sender.sendMessage(PREFIX + ChatColor.RED + "You don't have permissions");
             return true;
         }
 
         if (args.length < 1) {
-            sender.sendMessage(ChatColor.RED + "Invalid parameters. Use /lifesteal help");
+            sender.sendMessage(PREFIX + ChatColor.RED + "Invalid parameters. Use /lifesteal help");
             return true;
         }
 
         switch (args[0]) {
             case ("set"): {
                 if (args.length < 3) {
-                    sender.sendMessage(ChatColor.RED + "/lifesteal set <player> <value>");
+                    sender.sendMessage(PREFIX + ChatColor.RED + "/lifesteal set <player> <value>");
                     return true;
                 }
 
                 Player player = Bukkit.getPlayer(args[1]);
 
                 if (player == null) {
-                    sender.sendMessage(ChatColor.RED + "Player not found");
+                    sender.sendMessage(PREFIX + ChatColor.RED + "Player not found");
                     return true;
                 }
 
                 double hearts = Double.parseDouble(args[2]);
 
                 if (hearts > heartsLimit || hearts <= 0) {
-                    sender.sendMessage(ChatColor.RED + "The hearts amount must be between 1 and " + heartsLimit);
+                    sender.sendMessage(PREFIX + ChatColor.RED + "The hearts amount must be between 1 and " + heartsLimit);
                     return true;
                 }
 
@@ -55,20 +56,20 @@ public class HeartsCommand implements CommandExecutor {
 
             case ("add"): {
                 if (args.length < 3) {
-                    sender.sendMessage(ChatColor.RED + "/lifesteal add <player> <value>");
+                    sender.sendMessage(PREFIX + ChatColor.RED + "/lifesteal add <player> <value>");
                     return true;
                 }
 
                 Player player = Bukkit.getPlayer(args[1]);
 
                 if (player == null) {
-                    sender.sendMessage(ChatColor.RED + "Player not found");
+                    sender.sendMessage(PREFIX + ChatColor.RED + "Player not found");
                     return true;
                 }
 
                 AttributeInstance playerHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
                 if (playerHealth.getBaseValue() + Double.parseDouble(args[2]) > heartsLimit) {
-                    sender.sendMessage(ChatColor.RED + "You can't add more hearts to " + player.getName());
+                    sender.sendMessage(PREFIX + ChatColor.RED + "You can't add more hearts to " + player.getName());
                 }
 
                 deathsHandler.addHearts(player, Double.parseDouble(args[2]));
@@ -77,14 +78,14 @@ public class HeartsCommand implements CommandExecutor {
 
             case ("remove"): {
                 if (args.length < 3) {
-                    sender.sendMessage(ChatColor.RED + "/lifesteal remove <player> <value>");
+                    sender.sendMessage(PREFIX + ChatColor.RED + "/lifesteal remove <player> <value>");
                     return true;
                 }
 
                 Player player = Bukkit.getPlayer(args[1]);
 
                 if (player == null) {
-                    sender.sendMessage(ChatColor.RED + "Player not found");
+                    sender.sendMessage(PREFIX + ChatColor.RED + "Player not found");
                     return true;
                 }
 
@@ -94,14 +95,14 @@ public class HeartsCommand implements CommandExecutor {
 
             case ("show"): {
                 if (args.length < 2) {
-                    sender.sendMessage(ChatColor.RED + "/lifesteal show <player>");
+                    sender.sendMessage(PREFIX + ChatColor.RED + "/lifesteal show <player>");
                     return true;
                 }
 
                 Player player = Bukkit.getPlayer(args[1]);
 
                 if (player == null) {
-                    sender.sendMessage(ChatColor.RED + "Player not found");
+                    sender.sendMessage(PREFIX + ChatColor.RED + "Player not found");
                     return true;
                 }
 
@@ -111,22 +112,22 @@ public class HeartsCommand implements CommandExecutor {
                     return true;
                 }
 
-                sender.sendMessage(ChatColor.RED + player.getName() + " has " + Health.getValue() / 2 + " hearts");
+                sender.sendMessage(PREFIX + ChatColor.RED + player.getName() + " has " + Health.getValue() / 2 + " hearts");
                 break;
             }
 
             case ("help"): {
-                sender.sendMessage(ChatColor.YELLOW + "/lifesteal set: Sets the hearts of a Player\n/lifesteal add: Adds hearts to a Player\n/lifesteal remove: Remove hearts to a Player\n/lifesteal show: Shows the hearts of a Player\n/lifesteal reload: Reload the config.yml values");
+                sender.sendMessage(PREFIX + ChatColor.YELLOW + "/lifesteal set: Sets the hearts of a Player\n/lifesteal add: Adds hearts to a Player\n/lifesteal remove: Remove hearts to a Player\n/lifesteal show: Shows the hearts of a Player\n/lifesteal reload: Reload the config.yml values");
                 break;
             }
 
             case ("reload"): {
                 plugin.reloadConfig();
-                sender.sendMessage(ChatColor.GREEN + "Lifesteal config reloaded succesfully!");
+                sender.sendMessage(PREFIX + ChatColor.GREEN + "Lifesteal config reloaded succesfully!");
                 break;
             }
             default: {
-                sender.sendMessage(ChatColor.RED +"Invalid subcomand. Use /lifesteal help");
+                sender.sendMessage(PREFIX + ChatColor.RED +"Invalid subcomand. Use /lifesteal help");
                 break;
             }
         }
