@@ -16,7 +16,6 @@ import java.util.Objects;
 
 public class DeathsHandler implements Listener {
     private final Plugin plugin = LifestealSystem.getPlugin(LifestealSystem.class);
-    private final String PREFIX = ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("Prefix", ""));
 
     public void setHearts(Player player, double hearts) {
         AttributeInstance playerHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
@@ -49,6 +48,7 @@ public class DeathsHandler implements Listener {
     }
 
     public void removeHearts(Player player, double hearts) {
+        final String PREFIX = ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("Prefix", ""));
         AttributeInstance playerHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
 
         if (playerHealth == null || hearts <= 0) {
@@ -68,12 +68,12 @@ public class DeathsHandler implements Listener {
                 expiration = new Date(System.currentTimeMillis() + Integer.parseInt(hours) * 3600000L);
             }
 
-            String banMessage = PREFIX + ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("BanMessage", ""));
+            String banMessage = ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("BanMessage", ""));
 
             Bukkit.getBanList(BanList.Type.PROFILE).addBan(player.getName(), banMessage, expiration, "CONSOLE");
 
-            player.kickPlayer(banMessage);
             playerHealth.setBaseValue(1);
+            player.kickPlayer(banMessage);
             return;
         }
 
@@ -82,6 +82,8 @@ public class DeathsHandler implements Listener {
 
     @EventHandler
     public void onPlayerKilled(PlayerDeathEvent event) {
+        final String PREFIX = ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("Prefix", ""));
+
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
 

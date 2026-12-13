@@ -13,11 +13,12 @@ import org.bukkit.plugin.Plugin;
 
 public class HeartsCommand implements CommandExecutor {
     private final Plugin plugin = LifestealSystem.getPlugin(LifestealSystem.class);
-    private final String PREFIX = org.bukkit.ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("Prefix", ""));
 
     DeathsHandler deathsHandler = new DeathsHandler();
 
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        final String PREFIX = org.bukkit.ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("Prefix", ""));
+
         int heartsLimit = plugin.getConfig().getInt("HeartsLimit");
         if (!sender.hasPermission("LifestealSystem.admin")) {
             sender.sendMessage(PREFIX + ChatColor.RED + "You don't have permissions");
@@ -117,7 +118,7 @@ public class HeartsCommand implements CommandExecutor {
             }
 
             case ("help"): {
-                sender.sendMessage(PREFIX + ChatColor.YELLOW + "/lifesteal set: Sets the hearts of a Player\n/lifesteal add: Adds hearts to a Player\n/lifesteal remove: Remove hearts to a Player\n/lifesteal show: Shows the hearts of a Player\n/lifesteal reload: Reload the config.yml values");
+                sender.sendMessage(PREFIX + ChatColor.YELLOW + "Here's the list of all commands\n/lifesteal set: Sets the hearts of a Player\n/lifesteal add: Adds hearts to a Player\n/lifesteal remove: Remove hearts to a Player\n/lifesteal show: Shows the hearts of a Player\n/lifesteal reload: Reload the config.yml values");
                 break;
             }
 
