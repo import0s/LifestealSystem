@@ -11,7 +11,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
-public class HeartsCommand implements CommandExecutor {
+public class LifestealCommand implements CommandExecutor {
     private final Plugin plugin = LifestealSystem.getPlugin(LifestealSystem.class);
 
     DeathsHandler deathsHandler = new DeathsHandler();
