@@ -23,7 +23,7 @@ Players gain hearts by killing other players and lose hearts whenever they die. 
 | `/lifesteal reload` | Reloads the plugin configuration. |
 | `/lifesteal help` | Displays the available commands. |
 
-**Permission:** `LifestealSystem.admin` (grants the plugin admin commands).
+**Permission:** `LifestealSystem.admin` (grants access to plugin admin commands).
 
 ## Configuration
 
@@ -38,3 +38,22 @@ BanMessage: "You have been banned from the Lifesteal for running out of hearts"
 DeathMessage: "&cYou died and you lost a heart"
 DeathByPlayerMessage: "&cYou have been killed by &b%player% &cand you lost a heart"
 KillMessage: "&aYou killed &b%player% &aand you gained a heart!"
+```
+
+## Download
+
+You can download the latest version of LifestealSystem from the GitHub Releases page. But you can also download it on [Spigot](https://www.spigotmc.org/resources/lifestealsystem.141809/)!
+
+1. Open the [Releases page](https://github.com/import0s/LifestealSystem/releases).
+2. Select the latest release.
+3. Download the .jar file from the Assets section.
+
+Once downloaded, install it on your Server
+
+1. Place it inside your Minecraft server's plugins folder.
+2. Restart your server.
+3. Edit plugins/LifestealSystem/config.yml to customize the plugin settings.
+
+## Bugs
+
+If you encounter any bugs please **[open an Issue](https://github.com/import0s/LifestealSystem/issues)**
