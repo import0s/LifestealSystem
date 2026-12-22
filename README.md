@@ -1,7 +1,9 @@
 # LifestealSystem
 
-**LifestealSystem** is a Minecraft plugin for Paper/Spigot 1.21 that adds the core mechanics of a Lifesteal server.
+**LifestealSystem** is a Minecraft plugin for Paper/Spigot that adds the core mechanics of a Lifesteal server.
 Players gain hearts by killing other players and lose hearts whenever they die. If a player runs out of hearts, they are automatically banned for a configurable amount of time.
+
+**Supported version: 1.21+**
 
 ## Features
 
