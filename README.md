@@ -34,7 +34,7 @@ The plugin can be configured through `config.yml`.
 ```yaml
 Prefix: "&c&l[Lifesteal] "
 HeartsLimit: 30
-BanDuration: 2
+BanDuration: 2 # The duration is in hours. Type "Forever" to make it permanent
 BanMessage: "You have been banned from the Lifesteal for running out of hearts"
 
 DeathMessage: "&cYou died and you lost a heart"
