@@ -9,6 +9,7 @@ description: Adds the core functions for a Lifesteal Server
 commands:
   lifesteal:
     description: Manages the Lifesteal functions
+    permission: LifestealSystem.admin
     usage: /lifesteal <set|add|remove|show|help|reload>
 
 permissions:
