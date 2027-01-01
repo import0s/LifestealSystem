@@ -1,5 +1,5 @@
 name: LifestealSystem
-version: '1.0'
+version: '1.0.2'
 main: org.import_os.lifestealSystem.LifestealSystem
 api-version: '1.21'
 authors: [ import_os ]
